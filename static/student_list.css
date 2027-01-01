@@ -1,0 +1,23 @@
+.students-page { padding: 45px 5% 60px; background: linear-gradient(120deg, #246b83, #279b8b, #62b27a); }
+.students-page > h1 { margin-bottom: 30px; text-align: center; color: #fff; font-size: 34px; }
+.student-row { display: flex; max-width: 1100px; margin: 0 auto 30px; overflow: hidden; background: #fff; border-radius: 10px; box-shadow: 0 10px 28px rgba(0,0,0,.15); }
+
+.profile-side { width: 32%; border-right: 1px solid #e3e9ea; text-align: center; }
+.avatar { display: flex; align-items: center; justify-content: center; width: 120px; height: 120px; margin: 25px auto 14px; border: 6px solid #d5dddd; border-radius: 50%; background: #279b8b; color: #fff; font-size: 48px; font-weight: 700; text-transform: uppercase; }
+.profile-side h2 { padding: 0 15px 18px; font-size: 20px; border-bottom: 1px solid #e3e9ea; }
+.profile-side ul { list-style: none; padding: 16px 22px 22px; text-align: left; font-size: 14px; }
+.profile-side li { margin-top: 6px; }
+
+.info-side { flex: 1; min-width: 0; padding: 25px; }
+.info-side h3 { margin-bottom: 14px; font-size: 20px; }
+.info-side table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.info-side th, .info-side td { padding: 10px 12px; border: 1px solid #e3e9ea; text-align: left; overflow-wrap: anywhere; }
+.info-side th { width: 32%; }
+.info-side td:nth-child(2) { width: 30px; text-align: center; }
+.info-side a { display: inline-block; margin-top: 16px; color: #207d70; font-weight: 700; font-size: 14px; }
+
+@media (max-width: 700px) {
+    .student-row { flex-direction: column; }
+    .profile-side { width: 100%; border-right: 0; border-bottom: 1px solid #e3e9ea; }
+    .info-side { padding: 18px 12px; }
+}

@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students | My Website</title>
+    <link rel="stylesheet" href="{% static 'contact.css' %}?v=7">
+    <link rel="stylesheet" href="{% static 'student_list.css' %}?v=4">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">MyWebsite<span>.</span></div>
+        <ul class="nav-links">
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'about' %}">About</a></li>
+            <li><a href="{% url 'services' %}">Services</a></li>
+            <li><a href="{% url 'students_list' %}" class="active">Students</a></li>
+            <li><a href="{% url 'contact' %}">Contact</a></li>
+            <li><a href="{% url 'register' %}">Register</a></li>
+        </ul>
+        <a href="{% url 'contact' %}" class="nav-button">Get in Touch</a>
+    </nav>
+
+    <main class="students-page">
+        <h1>Student Profiles</h1>
+
+        {% for student in students %}
+        <section class="student-row">
+            <div class="profile-side">
+                <div class="avatar">{{ student.name|first }}</div>
+                <h2>{{ student.name }}</h2>
+                <ul>
+                    <li><strong>Student ID:</strong> {{ student.roll_number }}</li>
+                    <li><strong>Course:</strong> {{ student.course }}</li>
+                    <li><strong>Semester:</strong> {{ student.semester }}</li>
+                </ul>
+            </div>
+
+            <div class="info-side">
+                <h3>General Information</h3>
+                <table>
+                    <tr><th>Age</th><td>:</td><td>{{ student.age }}</td></tr>
+                    <tr><th>Gender</th><td>:</td><td>{{ student.gender }}</td></tr>
+                    <tr><th>Email</th><td>:</td><td>{{ student.email }}</td></tr>
+                    <tr><th>Phone</th><td>:</td><td>{{ student.phone }}</td></tr>
+                    <tr><th>Address</th><td>:</td><td>{{ student.address }}</td></tr>
+                </table>
+                <a href="{% url 'student_detail' student.id %}">View Details →</a>
+            </div>
+        </section>
+        {% empty %}
+        <p>No students found.</p>
+        {% endfor %}
+    </main>
+
+    <footer>
+        <p>© 2026 MyWebsite. All Rights Reserved.</p>
+    </footer>
+</body>
+</html>

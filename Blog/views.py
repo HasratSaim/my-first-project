@@ -218,3 +218,103 @@ def about(request):
 
 def services(request):
     return render(request, 'Service.html')
+
+#===================================== Student data page =======================================
+
+students = [
+    {
+        "id": 1,
+        "name": "Ali Ahmed",
+        "roll_number": "STU001",
+        "course": "Computer Science",
+        "semester": "5th Semester",
+        "age": 21,
+        "email": "ali@example.com",
+        "phone": "03001234567",
+        "address": "Gilgit, Pakistan",
+        "gender": "Male",
+        "hobbies": "Reading, Coding, Cricket",
+        "bio": "Ali is a passionate computer science student interested in web development."
+    },
+    {
+        "id": 2,
+        "name": "Sara Khan",
+        "roll_number": "STU002",
+        "course": "Software Engineering",
+        "semester": "4th Semester",
+        "age": 20,
+        "email": "sara@example.com",
+        "phone": "03001234568",
+        "address": "Hunza, Pakistan",
+        "gender": "Female",
+        "hobbies": "Designing, Reading, Photography",
+        "bio": "Sara enjoys designing user-friendly applications."
+    },
+    {
+        "id": 3,
+        "name": "Ahmed Ali",
+        "roll_number": "STU003",
+        "course": "Information Technology",
+        "semester": "6th Semester",
+        "age": 22,
+        "email": "ahmed@example.com",
+        "phone": "03001234569",
+        "address": "Skardu, Pakistan",
+        "gender": "Male",
+        "hobbies": "Football, Gaming, Programming",
+        "bio": "Ahmed is interested in networking and information technology."
+    },
+    {
+        "id": 4,
+        "name": "Ayesha Noor",
+        "roll_number": "STU004",
+        "course": "Computer Science",
+        "semester": "3rd Semester",
+        "age": 19,
+        "email": "ayesha@example.com",
+        "phone": "03001234570",
+        "address": "Danyore, Pakistan",
+        "gender": "Female",
+        "hobbies": "Painting, Writing, Reading",
+        "bio": "Ayesha loves learning new technologies and solving problems."
+    },
+    {
+        "id": 5,
+        "name": "Usman Khan",
+        "roll_number": "STU005",
+        "course": "Software Engineering",
+        "semester": "7th Semester",
+        "age": 23,
+        "email": "usman@example.com",
+        "phone": "03001234571",
+        "address": "Gilgit, Pakistan",
+        "gender": "Male",
+        "hobbies": "Cricket, Traveling, Coding",
+        "bio": "Usman is focused on backend development and software projects."
+    }
+]
+
+
+#===================================== Students list page =======================================
+
+def students_list(request):
+    return render(request, "student_list.html", {
+        "students": students
+    })
+
+
+#===================================== Individual student detail page =======================================
+
+def student_detail(request, student_id):
+    student = next(
+        (student for student in students if student["id"] == student_id),
+        None
+    )
+
+    if student is None:
+        from django.http import Http404
+        raise Http404("Student not found")
+
+    return render(request, "student_detail.html", {
+        "student": student
+    })

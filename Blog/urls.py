@@ -52,6 +52,12 @@ urlpatterns = [
 
     # Services Page
     path('services/', views.services, name='services'),
+
+    # Student list page
+    path("students/", views.students_list, name="students_list"),
+
+    # Student showing page
+    path("students/<int:student_id>/",views.student_detail,name="student_detail"),
 ]
 
 
