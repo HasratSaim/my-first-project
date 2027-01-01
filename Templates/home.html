@@ -1,0 +1,182 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile | My Website</title>
+    <link rel="stylesheet" href="{% static 'home.css' %}?v=5">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2 class="logo">My Website<span>.</span></h2>
+        <div class="nav-links">
+            <a href="/home/" class="active">Home</a>
+            <a href="{% url 'about' %}">About</a>
+            <a href="{% url 'services' %}">Services</a>
+            <a href="/Contact/">Contact</a>
+            <a href="/register/">Register</a>
+        </div>
+        <a href="/login/" class="login-link">Login</a>
+    </nav>
+
+    <header class="heading">
+        <span class="heading-tag">STUDENT DASHBOARD</span>
+        <h1>Student Profile</h1>
+        <p>View your academic details and student information.</p>
+    </header>
+
+    <main class="container">
+        <section class="profile-card">
+            <div class="profile-top">
+                <div class="profile-image">
+                    <img src="{% static 'Images/Frame 2147223623.png' %}" alt="Student Profile">
+                </div>
+                <h2>{{ Name }}</h2>
+                <p class="student-label">Student Profile</p>
+            </div>
+            <div class="profile-bottom">
+                <div class="profile-detail"><span>Student ID</span><strong>{{ ID }}</strong></div>
+                <div class="profile-detail"><span>Class</span><strong>{{ Class }}</strong></div>
+                <div class="profile-detail"><span>Section</span><strong>{{ Section }}</strong></div>
+            </div>
+        </section>
+
+        <section class="right-section">
+            <div class="info-card">
+                <div class="card-heading">
+                    <span class="heading-icon">01</span>
+                    <h3>General Information</h3>
+                </div>
+                <table class="general-table">
+                    <tr><td>Roll Number</td><td>:</td><td>{{ Roll }}</td></tr>
+                    <tr><td>Academic Year</td><td>:</td><td>{{ Academic_Year }}</td></tr>
+                    <tr><td>Gender</td><td>:</td><td>{{ Gender }}</td></tr>
+                    <tr><td>Religion</td><td>:</td><td>{{ Religion }}</td></tr>
+                    <tr><td>Blood Group</td><td>:</td><td>{{ Blood }}</td></tr>
+                    <tr>
+                        <td>Games</td><td>:</td>
+                        <td>{% for n in games %}{{ n }}{% if not forloop.last %}, {% endif %}{% endfor %}</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="info-card other-info">
+                <div class="card-heading">
+                    <span class="heading-icon">02</span>
+                    <h3>Other Information</h3>
+                </div>
+                <p>Welcome to my student profile. My name is {{ Name }}. I am studying in class {{ Class }} and my academic year is {{ Academic_Year }}.</p>
+            </div>
+        </section>
+    </main>
+
+    <section class="info-card table-card">
+        <div class="card-heading">
+            <span class="heading-icon">03</span>
+            <h3>Students Information</h3>
+        </div>
+        <div class="table-wrapper">
+            <table>
+                <thead><tr><th>Name</th><th>Student ID</th><th>Class</th><th>Section</th><th>Age</th><th>Gender</th></tr></thead>
+                <tbody>
+                    {% for student in Students %}
+                    <tr>
+                        <td>{{ student.name }}</td>
+                        <td>{{ student.id }}</td>
+                        <td>{{ student.class }}</td>
+                        <td>{{ student.section }}</td>
+                        <td>{{ student.age }}</td>
+                        <td>{{ student.gender }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="6" class="empty-message">No student records available.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="info-card table-card">
+        <div class="card-heading">
+            <span class="heading-icon">04</span>
+            <h3>Students Marksheet Information</h3>
+        </div>
+        <div class="table-wrapper">
+            <table>
+                <thead><tr><th>Sr No.</th><th>Student Name</th><th>Student ID</th><th>Qualification</th><th>Obtained Marks</th><th>Total Marks</th></tr></thead>
+                <tbody>
+                    {% for student in Marksheet %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ student.name }}</td>
+                        <td>{{ student.id }}</td>
+                        <td>{{ student.qualification }}</td>
+                        <td>{{ student.obtained_marks }}</td>
+                        <td>{{ student.total_marks }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="6" class="empty-message">No marksheet records available.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="info-card table-card">
+        <div class="card-heading">
+            <span class="heading-icon">05</span>
+            <h3>Subjects Information</h3>
+        </div>
+        <div class="table-wrapper">
+            <table>
+                <thead><tr><th>Sr. No.</th><th>Subject Name</th><th>Teacher Name</th><th>Room Number</th></tr></thead>
+                <tbody>
+                    {% for subject in Subjects %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ subject.subject }}</td>
+                        <td>{{ subject.teacher }}</td>
+                        <td>{{ subject.room }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="4" class="empty-message">No subject records available.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="results-section">
+        <div class="card-heading">
+            <span class="heading-icon">06</span>
+            <h3>Marks and Results</h3>
+        </div>
+        <div class="table-wrapper">
+            <table>
+                <thead><tr><th>Sr No.</th><th>Marks</th><th>Result</th></tr></thead>
+                <tbody>
+                    {% for n in marks %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ n }}</td>
+                        <td>{% if n >= 80 %}<span class="result excellent">Excellent</span>
+                            {% elif n >= 60 %}<span class="result good">Good</span>
+                            {% elif n >= 40 %}<span class="result pass">Pass</span>
+                            {% else %}<span class="result fail">Fail</span>
+                            {% endif %}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="3" class="empty-message">No marks available.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 My Website. All Rights Reserved.</p>
+    </footer>
+</body>
+</html>

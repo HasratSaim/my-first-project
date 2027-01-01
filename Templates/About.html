@@ -1,0 +1,65 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | My Website</title>
+    <link rel="stylesheet" href="{% static 'contact.css' %}?v=5">
+    <link rel="stylesheet" href="{% static 'about.css' %}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">MyWebsite<span>.</span></div>
+        <ul class="nav-links">
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'about' %}" class="active">About</a></li>
+            <li><a href="{% url 'services' %}">Services</a></li>
+            <li><a href="{% url 'contact' %}">Contact</a></li>
+            <li><a href="{% url 'services' %}">Services</a></li>
+        </ul>
+        <a href="{% url 'contact' %}" class="nav-button">Get in Touch</a>
+    </nav>
+
+    <header class="about-hero">
+        <h1>We turn ideas into websites people can use</h1>
+        <p>MyWebsite is a small team based in Gilgit, Gilgit-Baltistan, building clear and simple websites for our clients.</p>
+        <a href="{% url 'contact' %}" class="hero-button">Start a project</a>
+    </header>
+
+    <section class="about-story">
+        <div>
+            <h2>Who we are</h2>
+            <p>We care about design that is easy to understand. Every page should help a visitor find what they need without confusion.</p>
+        </div>
+        <div>
+            <h2>Our mission</h2>
+            <p>To give businesses and individuals a useful online presence that looks good on both phones and computers.</p>
+        </div>
+    </section>
+
+    <section class="about-block">
+        <h2>What we do</h2>
+        <div class="about-grid">
+            <article><h3>UI/UX design</h3><p>Layouts and user flows planned around the people who will use them.</p></article>
+            <article><h3>Web development</h3><p>Responsive pages built with HTML, CSS, Python and Django.</p></article>
+            <article><h3>Support</h3><p>Help with fixes and updates after your website is ready.</p></article>
+        </div>
+    </section>
+
+    <section class="about-block">
+        <h2>How we work</h2>
+        <ol class="about-steps">
+            <li><strong>Listen.</strong> We learn about your idea and your goals.</li>
+            <li><strong>Design.</strong> We share a layout and improve it with your feedback.</li>
+            <li><strong>Build.</strong> We turn the approved design into a working website.</li>
+            <li><strong>Deliver.</strong> We test it, hand it over and help you get started.</li>
+        </ol>
+    </section>
+
+    <footer>
+        <p>© 2026 MyWebsite. All Rights Reserved.</p>
+    </footer>
+</body>
+</html>

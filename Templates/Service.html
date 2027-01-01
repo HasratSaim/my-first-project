@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | My Website</title>
+    <link rel="stylesheet" href="{% static 'contact.css' %}?v=6">
+    <link rel="stylesheet" href="{% static 'service.css' %}">>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">MyWebsite<span>.</span></div>
+        <ul class="nav-links">
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'about' %}">About</a></li>
+            <li><a href="{% url 'services' %}" class="active">Services</a></li>
+            <li><a href="{% url 'contact' %}">Contact</a></li>
+            <li><a href="{% url 'register' %}">Register</a></li>
+        </ul>
+        <a href="{% url 'contact' %}" class="nav-button">Get in Touch</a>
+    </nav>
+
+    <header class="services-hero">
+        <h1>Our Services</h1>
+        <p>Design and development to take your idea from a first sketch to a working website.</p>
+    </header>
+
+    <main class="services-grid">
+        <article><h2>UI/UX design</h2><p>Clear layouts and user flows for websites and apps, designed in Figma.</p></article>
+        <article><h2>Mobile app design</h2><p>Screens that are simple to use on small devices.</p></article>
+        <article><h2>Dashboard design</h2><p>Organised views that make data easy to read.</p></article>
+        <article><h2>Web development</h2><p>Responsive websites built with HTML, CSS, Python and Django.</p></article>
+        <article><h2>Website redesign</h2><p>A cleaner, more modern look for your existing website.</p></article>
+        <article><h2>Support and updates</h2><p>Help with fixes and changes after your website is ready.</p></article>
+    </main>
+
+    <section class="services-cta">
+        <h2>Have a project in mind?</h2>
+        <p>Tell us what you need and we'll talk it through.</p>
+        <a href="{% url 'contact' %}" class="nav-button">Contact Us</a>
+    </section>
+
+    <footer>
+        <p>© 2026 MyWebsite. All Rights Reserved.</p>
+    </footer>
+</body>
+</html>

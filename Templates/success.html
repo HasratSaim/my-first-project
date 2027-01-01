@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Success | My Website</title>
+    <link rel="stylesheet" href="{% static 'form.css' %}?v=4">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">MyWebsite<span>.</span></div>
+        <ul class="nav-links">
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'about' %}">About</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="{% url 'contact' %}">Contact</a></li>
+            <li><a href="{% url 'register' %}">Register</a></li>
+        </ul>
+        <a href="{% url 'contact' %}" class="nav-button">Get in Touch</a>
+    </nav>
+
+    <main class="page-card">
+        <h1>Your form has been submitted successfully!</h1>
+        <p><strong>Name:</strong> {{ data.name }}</p>
+        <p><strong>Email:</strong> {{ data.email }}</p>
+        <p><strong>Message:</strong> {{ data.message }}</p>
+        <p><strong>Phone:</strong> {{ data.Ph_no }}</p>
+
+        <a href="{% url 'contact' %}" class="nav-button back">Back to Contact</a>
+    </main>
+
+    <footer>
+        <p>© 2026 MyWebsite. All Rights Reserved.</p>
+    </footer>
+</body>
+</html>
