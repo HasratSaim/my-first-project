@@ -58,6 +58,9 @@ urlpatterns = [
 
     # Student showing page
     path("students/<int:student_id>/",views.student_detail,name="student_detail"),
+
+    # your existing paths
+    path('dashboard/', views.dashboard, name='dashboard'),
 ]
 
 

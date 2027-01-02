@@ -318,3 +318,11 @@ def student_detail(request, student_id):
     return render(request, "student_detail.html", {
         "student": student
     })
+
+
+#===================================== Dashboard =======================================
+
+def dashboard(request):
+    return render(request, 'dashboard.html', {
+        'students': students
+    })

@@ -1,0 +1,74 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | My Website</title>
+    <link rel="stylesheet" href="{% static 'contact.css' %}?v=7">
+    <link rel="stylesheet" href="{% static 'dashboard.css' %}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">MyWebsite<span>.</span></div>
+        <ul class="nav-links">
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'dashboard' %}" class="active">Dashboard</a></li>
+            <li><a href="{% url 'about' %}">About</a></li>
+            <li><a href="{% url 'services' %}">Services</a></li>
+            <li><a href="{% url 'students_list' %}">Students</a></li>
+            <li><a href="{% url 'contact' %}">Contact</a></li>
+            <li><a href="{% url 'register' %}">Register</a></li>
+        </ul>
+        <a href="{% url 'contact' %}" class="nav-button">Get in Touch</a>
+    </nav>
+
+    <main class="dashboard">
+        <header class="welcome">
+            <h1>Dashboard</h1>
+            <p>A quick overview of your students and pages.</p>
+        </header>
+
+        <section class="stats">
+            <article><span>Total Students</span><strong>{{ students|length }}</strong></article>
+            <article><span>Services</span><strong>6</strong></article>
+            <article><span>Main Pages</span><strong>6</strong></article>
+        </section>
+
+        <section class="panel">
+            <h2>Recent Students</h2>
+            <div class="table-wrap">
+                <table>
+                    <tr><th>Name</th><th>Roll Number</th><th>Course</th><th>Semester</th><th>Action</th></tr>
+                    {% for student in students %}
+                    <tr>
+                        <td>{{ student.name }}</td>
+                        <td>{{ student.roll_number }}</td>
+                        <td>{{ student.course }}</td>
+                        <td>{{ student.semester }}</td>
+                        <td><a href="{% url 'student_detail' student.id %}">View</a></td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="5">No students found.</td></tr>
+                    {% endfor %}
+                </table>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Quick Links</h2>
+            <div class="quick-links">
+                <a href="{% url 'students_list' %}">All Students</a>
+                <a href="{% url 'register' %}">New Registration</a>
+                <a href="{% url 'services' %}">Our Services</a>
+                <a href="{% url 'contact' %}">Send a Message</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 MyWebsite. All Rights Reserved.</p>
+    </footer>
+</body>
+</html>
